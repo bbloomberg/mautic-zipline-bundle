@@ -47,6 +47,32 @@ composer require bbloomberg/mautic-zipline-bundle:^1.0
 
 Composer's Mautic plugin installer places it in `plugins/MauticZiplineBundle` automatically.
 
+### Method C — Mautic Marketplace (requires Packagist listing)
+
+Mautic's built-in Marketplace (`bin/console mautic:marketplace:install …`) installs plugins **from
+Packagist** — it runs Composer under the hood and only sees packages of type `mautic-plugin` that
+are published there. It also requires your Mautic to be **Composer-managed** with the `composer`
+binary available.
+
+This plugin is not on Packagist by default, so this method only works once you publish it:
+
+1. Sign in at [packagist.org](https://packagist.org) (GitHub login works).
+2. **Submit** → `https://github.com/bbloomberg/mautic-zipline-bundle`. Packagist reads
+   `composer.json` and creates the package page; the existing `v1.0.0` tag publishes as `1.0.0`.
+3. Enable auto-updates so future tags sync — either authorize the **Packagist GitHub App**, or set
+   the `PACKAGIST_USERNAME` / `PACKAGIST_TOKEN` repository secrets to activate the bundled
+   [`.github/workflows/packagist.yml`](.github/workflows/packagist.yml) workflow. (You don't need
+   both.)
+
+Then, on a Composer-managed Mautic:
+
+```bash
+php bin/console mautic:marketplace:install bbloomberg/mautic-zipline-bundle
+```
+
+> If you don't want a Packagist listing, use Method A (Composer via VCS) — it gives the same result
+> without publishing anywhere.
+
 ### Method B — Git clone / manual (recommended for tarball/manual Mautic installs)
 
 From your Mautic project root:

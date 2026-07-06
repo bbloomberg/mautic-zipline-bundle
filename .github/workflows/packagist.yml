@@ -1,0 +1,37 @@
+name: Update Packagist
+
+# Notifies Packagist to refresh the package whenever main is updated or a tag is pushed,
+# so new releases appear (and become installable via Composer / the Mautic Marketplace) promptly.
+#
+# Requires two repository secrets (Settings -> Secrets and variables -> Actions):
+#   PACKAGIST_USERNAME  - your packagist.org username
+#   PACKAGIST_TOKEN     - API token from packagist.org -> Profile -> Show API Token
+#
+# Prerequisite: the package must already be submitted once at
+# https://packagist.org/packages/submit (url: this GitHub repo). Auto-update via the Packagist
+# GitHub App is an alternative to this workflow — you don't need both.
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - '*'
+
+jobs:
+  packagist:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify Packagist
+        env:
+          PACKAGIST_USERNAME: ${{ secrets.PACKAGIST_USERNAME }}
+          PACKAGIST_TOKEN: ${{ secrets.PACKAGIST_TOKEN }}
+        run: |
+          if [ -z "$PACKAGIST_TOKEN" ] || [ -z "$PACKAGIST_USERNAME" ]; then
+            echo "PACKAGIST_USERNAME / PACKAGIST_TOKEN not set — skipping."
+            echo "Add them as repository secrets to enable Packagist auto-updates."
+            exit 0
+          fi
+          curl -sf -XPOST -H 'content-type:application/json' \
+            "https://packagist.org/api/update-package?username=${PACKAGIST_USERNAME}&apiToken=${PACKAGIST_TOKEN}" \
+            -d '{"repository":{"url":"https://packagist.org/packages/bbloomberg/mautic-zipline-bundle"}}'

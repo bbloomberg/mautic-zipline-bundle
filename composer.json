@@ -2,6 +2,7 @@
     "name": "bbloomberg/mautic-zipline-bundle",
     "description": "Zipline URL shortener for Mautic",
     "type": "mautic-plugin",
+    "license": "MIT",
     "keywords": [
         "mautic",
         "plugin",
@@ -28,6 +29,5 @@
     },
     "extra": {
         "install-directory-name": "MauticZiplineBundle"
-    },
-    "minimum-stability": "dev"
+    }
 }
