@@ -1,0 +1,33 @@
+{
+    "name": "bbloomberg/mautic-zipline-bundle",
+    "description": "Zipline URL shortener for Mautic",
+    "type": "mautic-plugin",
+    "keywords": [
+        "mautic",
+        "plugin",
+        "integration",
+        "zipline",
+        "shortener"
+    ],
+    "require": {
+        "php": ">=8.0",
+        "mautic/core-lib": "^5.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "MauticPlugin\\MauticZiplineBundle\\": ""
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MauticPlugin\\MauticZiplineBundle\\Tests\\": "Tests/"
+        }
+    },
+    "extra": {
+        "install-directory-name": "MauticZiplineBundle"
+    },
+    "minimum-stability": "dev"
+}
