@@ -47,6 +47,11 @@ and logs the error — sends are never blocked.
 - `Shortener\ZiplineService` reads the short link from the `url` field of the JSON response.
 - Validation checks the credentials with `GET {instanceUrl}/api/user`.
 
+## Deployment
+
+For full deploy, upgrade, rollback, and troubleshooting instructions, see
+[DEPLOYMENT.md](DEPLOYMENT.md).
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
